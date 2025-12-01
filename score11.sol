@@ -6,9 +6,11 @@ import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
 contract Score11Token is ERC20, Ownable {
+
+    uint256 private constant INITIAL_SUPPLY = 100_000_000 * 10**18;
     
     constructor() ERC20("Score11", "SCR") Ownable(msg.sender) {
-        _mint(msg.sender, 100_000_000 * 10**decimals());
+        _mint(msg.sender, INITIAL_SUPPLY);
     }
     
     function withdrawStuckTokens(
@@ -25,11 +27,8 @@ contract Score11Token is ERC20, Ownable {
         
         require(
             token.transfer(owner(), _amount),
-            "Token transfer failed"
+            "Token transfer failed."
         );
     }
     
-    function decimals() public pure override returns (uint8) {
-        return 18;
-    }
 }
